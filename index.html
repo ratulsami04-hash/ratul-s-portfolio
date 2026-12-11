@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your Name | Civil Engineering Portfolio</title>
+<meta name="description" content="Civil engineering student portfolio: AutoCAD, ETABS, Revit and Excel projects with certificates.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#eef2f5; --card:#ffffff; --ink:#14283c; --muted:#4d6073;
+  --line:#b9c6d2; --blue:#2b5c8a; --accent:#c85a0a; --grid:rgba(43,92,138,.09);
+}
+@media (prefers-color-scheme:dark){
+  :root{--paper:#0f1c2a;--card:#162838;--ink:#e6edf3;--muted:#a3b3c2;--line:#2e4358;--blue:#7fb2e0;--accent:#f08a3c;--grid:rgba(127,178,224,.08)}
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:'IBM Plex Sans',system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.65;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:32px 32px}
+a{color:var(--blue)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:'Barlow Condensed',sans-serif;line-height:1.05;letter-spacing:.01em}
+nav{position:sticky;top:0;background:var(--paper);border-bottom:1px solid var(--line);z-index:5}
+nav .wrap{display:flex;gap:22px;align-items:center;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
+nav b{font-family:'Barlow Condensed',sans-serif;font-size:1.3rem;margin-right:auto}
+nav a{text-decoration:none;color:var(--ink);font-weight:500}
+nav a:hover{color:var(--accent)}
+.hero{padding:72px 0 56px}
+.hero h1{font-size:clamp(3rem,10vw,6.5rem);max-width:12ch}
+.hero p{max-width:56ch;margin-top:18px;color:var(--muted);font-size:1.1rem}
+.dim{display:flex;align-items:center;gap:10px;margin:26px 0 0;color:var(--accent);font-size:.9rem;font-weight:500}
+.dim i{flex:1;max-width:260px;height:0;border-top:2px solid var(--accent);position:relative}
+.dim i::before,.dim i::after{content:"";position:absolute;top:-9px;height:16px;border-left:2px solid var(--accent)}
+.dim i::before{left:0}.dim i::after{right:0}
+.btns{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+.btn{display:inline-block;padding:11px 20px;border:2px solid var(--ink);color:var(--ink);text-decoration:none;font-weight:500}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn:hover{transform:translateY(-2px)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+section h2{font-size:2.4rem;margin-bottom:6px}
+.sub{color:var(--muted);margin-bottom:28px;max-width:60ch}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.grid.wide{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);padding:20px}
+.card h3{font-size:1.6rem;margin-bottom:4px}
+.card p{color:var(--muted);font-size:.95rem}
+.tools{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:.8rem;border:1px solid var(--line);padding:2px 9px;color:var(--muted)}
+.shot{aspect-ratio:16/10;width:100%;object-fit:cover;background:var(--line);margin-bottom:14px;display:block;border:1px solid var(--line)}
+.links{margin-top:12px;display:flex;gap:16px;flex-wrap:wrap;font-weight:500}
+.certs{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.cert{margin:0}
+.cert a{display:block}
+.cert img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:var(--card);border:1px solid var(--line)}
+.cert a:hover img{border-color:var(--accent)}
+.cert figcaption{margin-top:8px;font-size:.85rem;color:var(--muted);line-height:1.4}
+footer{border-top:1px solid var(--line);padding:36px 0;color:var(--muted)}
+footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <b id="navName">Your Name</b>
+  <a href="#software">Software</a><a href="#projects">Projects</a><a href="#certificates">Certificates</a><a href="#contact">Contact</a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <h1 id="name">Your Name</h1>
+  <div class="dim"><i></i><span id="role">Civil Engineering Student</span></div>
+  <p id="intro"></p>
+  <div class="btns">
+    <a class="btn primary" href="#projects">See my projects</a>
+    <a class="btn" id="cvBtn" href="cv.pdf">Download CV</a>
+  </div>
+</div></header>
+
+<section id="software"><div class="wrap">
+  <h2>Software I use</h2>
+  <p class="sub">The tools I use for design and analysis, and what I have actually done with each one.</p>
+  <div class="grid" id="softwareList"></div>
+</div></section>
+
+<section id="projects"><div class="wrap">
+  <h2>Projects</h2>
+  <p class="sub">Each project shows the software used, my role, and files you can open as proof.</p>
+  <div class="grid wide" id="projectList"></div>
+</div></section>
+
+<section id="certificates"><div class="wrap">
+  <h2>Certificates</h2>
+  <p class="sub">Courses and training I have completed.</p>
+  <div class="grid certs" id="certList"></div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+  <h2>Contact</h2>
+  <p class="sub">Open to internships and entry-level civil engineering work.</p>
+  <div class="links" id="contactLinks"></div>
+</div></section>
+
+<footer><div class="wrap"><span id="footName"></span><span>Rajshahi, Bangladesh</span></div></footer>
+
+<script>
+/* ============================================================
+   EDIT ONLY THIS PART. Replace the sample text with your own.
+   Put your images and PDFs inside an "files" folder next to
+   index.html, then write the path, e.g. "files/etabs-model.png"
+   ============================================================ */
+const profile = {
+  name: "Md. Ratul Hasan Sami",
+  role: "Civil Engineering Student",
+  intro: "I am a civil engineering student at Rajshahi University of Engineering and Technology (RUET). I work on structural drawings, building analysis and quantity estimation, and I keep my project files here as proof.",
+  cv: "files/cv.pdf",
+  email: "samiratul82@gmail.com",
+  linkedin: "https://www.linkedin.com/in/your-profile",
+  github: "https://github.com/your-username"
+};
+
+const software = [
+  { name: "AutoCAD", use: "2D plans, sections and detailing drawings.",
+    did: ["Floor plan of a 5-storey residential building", "Beam and column detailing sheets"] },
+  { name: "ETABS", use: "Structural modelling and analysis of buildings.",
+    did: ["3D model with gravity and seismic loads", "Checked drift and base shear"] },
+  { name: "Revit", use: "3D building model and documentation (BIM).",
+    did: ["Architectural model with schedules", "Sheets exported to PDF"] },
+  { name: "Excel", use: "Calculations, BOQ and cost estimation.",
+    did: ["Quantity take-off and BOQ sheet", "Beam design calculation sheet"] }
+];
+
+const projects = [
+  { title: "5-Storey Residential Building",
+    desc: "Planned, modelled and analysed a residential building as a course project.",
+    role: "Plan drawing, structural model, quantity estimate",
+    tools: ["AutoCAD", "ETABS", "Excel"],
+    image: "files/project1-cover.png",
+    links: [ {label:"Drawings (PDF)", url:"files/project1-drawings.pdf"},
+             {label:"ETABS report", url:"files/project1-etabs.pdf"} ] },
+  { title: "Small Office Building in Revit",
+    desc: "Built a 3D model with doors, windows and schedules.",
+    role: "Full model and sheet set",
+    tools: ["Revit"],
+    image: "files/project2-cover.png",
+    links: [ {label:"Sheets (PDF)", url:"files/project2-sheets.pdf"} ] },
+  { title: "BOQ and Cost Estimate",
+    desc: "Calculated material quantities and total cost for a single-storey house.",
+    role: "Calculation and estimate",
+    tools: ["Excel"],
+    image: "files/project3-cover.png",
+    links: [ {label:"Excel file", url:"files/project3-boq.xlsx"} ] }
+];
+
+const certificates = [
+  { image: "files/cert-autocad.jpg", details: "AutoCAD for Civil Engineers · Course provider name · 2025" },
+  { image: "files/cert-etabs.jpg", details: "ETABS Structural Analysis · Course provider name · 2025" },
+  { image: "files/cert-revit.jpg", details: "Revit Architecture Basics · Course provider name · 2026" }
+];
+/* =================== END OF EDIT AREA ==================== */
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+document.title = profile.name + " | Civil Engineering Portfolio";
+$("name").textContent = $("navName").textContent = $("footName").textContent = profile.name;
+$("role").textContent = profile.role;
+$("intro").textContent = profile.intro;
+$("cvBtn").href = profile.cv;
+
+$("softwareList").innerHTML = software.map(s => `
+  <article class="card">
+    <h3>${esc(s.name)}</h3>
+    <p>${esc(s.use)}</p>
+    <ul style="margin:12px 0 0 18px;color:var(--muted);font-size:.92rem">${s.did.map(d => `<li>${esc(d)}</li>`).join("")}</ul>
+  </article>`).join("");
+
+const ph = "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500"><rect width="800" height="500" fill="#b9c6d2"/><text x="400" y="255" font-family="sans-serif" font-size="26" fill="#14283c" text-anchor="middle">Add project image</text></svg>');
+
+$("projectList").innerHTML = projects.map(p => `
+  <article class="card">
+    <img class="shot" src="${esc(p.image)}" alt="${esc(p.title)} preview" loading="lazy" onerror="this.onerror=null;this.src='${ph}'">
+    <h3>${esc(p.title)}</h3>
+    <p>${esc(p.desc)}</p>
+    <p style="margin-top:8px"><b>My role:</b> ${esc(p.role)}</p>
+    <div class="tools">${p.tools.map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div>
+    <div class="links">${p.links.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join("")}</div>
+  </article>`).join("");
+
+const phCert = "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600"><rect width="800" height="600" fill="#b9c6d2"/><text x="400" y="305" font-family="sans-serif" font-size="26" fill="#14283c" text-anchor="middle">Add certificate image</text></svg>');
+
+$("certList").innerHTML = certificates.map(c => `
+  <figure class="cert">
+    <a href="${esc(c.image)}" target="_blank" rel="noopener">
+      <img src="${esc(c.image)}" alt="Certificate: ${esc(c.details)}" loading="lazy" onerror="this.onerror=null;this.src='${phCert}'">
+    </a>
+    <figcaption>${esc(c.details)}</figcaption>
+  </figure>`).join("");
+
+$("contactLinks").innerHTML = [
+  ["Email", "mailto:" + profile.email],
+  ["LinkedIn", profile.linkedin],
+  ["GitHub", profile.github]
+].map(([l,u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${l}</a>`).join("");
+</script>
+</body>
+</html>
